@@ -1,1 +1,87 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b18">
+  <meta name="description" content="AI Call Cloud - bezpečný simulátor AI hlasových hovorov">
+  <title>AI Call Cloud</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <button class="brand" data-view="dashboard" aria-label="AI Call Cloud domov">
+        <span class="brand-mark"><span></span></span>
+        <span><strong>AI Call</strong><small>Cloud</small></span>
+      </button>
+      <nav class="nav" aria-label="Hlavná navigácia">
+        <button class="nav-item active" data-view="dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Dashboard</span></button>
+        <button class="nav-item" data-view="voice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a4 4 0 0 0 4-4V7a4 4 0 1 0-8 0v4a4 4 0 0 0 4 4Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg><span>AI Voice</span></button>
+        <button class="nav-item" data-view="scenarios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></svg><span>Scenáre</span></button>
+        <button class="nav-item" data-view="generator"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h8v8H8zM8 12h8M12 8v8"/></svg><span>Generátor</span></button>
+      </nav>
+      <div class="sidebar-status"><span class="status-dot"></span><div><strong>Systém online</strong><small>Simulácia pripravená</small></div></div>
+    </aside>
 
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Otvoriť menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <div class="breadcrumb"><span>AI Call Cloud</span><b>/</b><strong id="breadcrumbTitle">Dashboard</strong></div>
+        <div class="topbar-actions">
+          <div class="demo-badge"><span></span> DEMO režim</div>
+          <button class="icon-button" id="settingsButton" aria-label="Nastavenia"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.42 1.42-.06-.06A1.7 1.7 0 0 0 16.44 18a1.7 1.7 0 0 0-1 .64V19a1.7 1.7 0 0 0-1.7 1.7h-2A1.7 1.7 0 0 0 10 19v-.36a1.7 1.7 0 0 0-1-.64 1.7 1.7 0 0 0-1.88.34l-.06.06-1.42-1.42.06-.06A1.7 1.7 0 0 0 6 15a1.7 1.7 0 0 0-.64-1H5a1.7 1.7 0 0 0-1.7-1.7v-2A1.7 1.7 0 0 0 5 9h.36a1.7 1.7 0 0 0 .64-1 1.7 1.7 0 0 0-.34-1.88l-.06-.06L7.02 4.64l.06.06A1.7 1.7 0 0 0 9 5a1.7 1.7 0 0 0 1-.64V4a1.7 1.7 0 0 0 1.7-1.7h2A1.7 1.7 0 0 0 15 4v.36A1.7 1.7 0 0 0 16 5a1.7 1.7 0 0 0 1.88-.34l.06-.06 1.42 1.42-.06.06A1.7 1.7 0 0 0 19 8a1.7 1.7 0 0 0 .64 1H20a1.7 1.7 0 0 0 1.7 1.7v2A1.7 1.7 0 0 0 20 14h-.36A1.7 1.7 0 0 0 19.4 15Z"/></svg></button>
+          <div class="avatar" aria-label="Používateľ">A</div>
+        </div>
+      </header>
+
+      <section class="view active" id="dashboardView">
+        <div class="page-heading"><div><p class="eyebrow">PREHĽAD</p><h1>Dashboard</h1></div><button class="primary-button" id="quickStart"><span class="button-icon">▶</span> Spustiť simuláciu</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon purple"><svg viewBox="0 0 24 24"><path d="M5 5h14v11H9l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></svg></div><div><p>Uskutočnené simulácie</p><strong id="simulationCount">0</strong><small id="simulationTrend">Zatiaľ bez simulácií</small></div></article>
+          <article class="stat-card"><div class="stat-icon blue"><svg viewBox="0 0 24 24"><path d="M12 15a4 4 0 0 0 4-4V7a4 4 0 1 0-8 0v4a4 4 0 0 0 4 4Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><div><p>Posledná AI</p><strong id="lastAi">Slovenská AI</strong><small id="lastScenario">Žiadny scenár</small></div></article>
+          <article class="stat-card"><div class="stat-icon cyan"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><p>Celkový čas</p><strong id="totalTime">00:00</strong><small>Čas simulácií</small></div></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel activity-panel"><div class="panel-heading"><div><p>História</p><h2>Posledné simulácie</h2></div><button class="text-button" id="clearHistory">Vymazať</button></div><div class="history-list" id="historyList"><div class="empty-state"><div class="empty-icon">◷</div><strong>Žiadne simulácie</strong><span>Spustite prvý simulovaný hovor.</span></div></div></article>
+          <article class="panel status-panel"><div class="panel-heading"><div><p>Systém</p><h2>Stav aplikácie</h2></div><span class="live-pill"><i></i> Live</span></div><div class="status-row"><span>Web Speech API</span><strong id="speechStatus">Kontrolujem</strong></div><div class="status-row"><span>Rozpoznávanie odpovedí</span><strong id="recognitionStatus">Kontrolujem</strong></div><div class="status-row"><span>Lokálne úložisko</span><strong id="storageStatus">Aktívne</strong></div><div class="system-chart" aria-hidden="true"><div class="chart-line"></div><div class="chart-glow"></div></div></article>
+        </div>
+      </section>
+
+      <section class="view" id="voiceView">
+        <div class="page-heading"><div><p class="eyebrow">HOVOROVÝ ENGINE</p><h1>AI Voice</h1></div></div>
+        <div class="voice-layout">
+          <article class="panel voice-settings"><div class="panel-heading"><div><p>Nastavenie</p><h2>Hlasové parametre</h2></div></div><label class="field-label" for="voiceSelect">Dostupný hlas</label><select id="voiceSelect" class="control"></select><div class="range-heading"><label class="field-label" for="rateRange">Rýchlosť reči</label><strong id="rateValue">1.00×</strong></div><input type="range" id="rateRange" min="0.7" max="1.4" step="0.05" value="1"><div class="range-heading"><label class="field-label" for="pitchRange">Tón hlasu</label><strong id="pitchValue">1.00×</strong></div><input type="range" id="pitchRange" min="0.7" max="1.4" step="0.05" value="1"><button class="secondary-button full-width" id="testVoice">🔊 Otestovať hlas</button></article>
+          <article class="panel preview-panel"><div class="panel-heading"><div><p>Ukážka</p><h2>Živý prepis</h2></div><span class="live-pill"><i></i> Slovensky</span></div><div class="wave-stage"><div class="wave-avatar"><div class="wave-rings"></div><span>AI</span></div><div class="wave-bars" id="voiceWave" aria-hidden="true"></div></div><div class="spoken-text" id="spokenText">Vitajte v AI Call Cloud. Toto je bezpečná hlasová simulácia.</div></article>
+        </div>
+      </section>
+
+      <section class="view" id="scenariosView">
+        <div class="page-heading"><div><p class="eyebrow">VYBERTE SI</p><h1>AI scenáre</h1></div></div>
+        <div class="scenario-grid">
+          <button class="scenario-card" data-scenario="radio"><div class="scenario-icon purple">📻</div><div><h3>Rozhlasová súťaž</h3><p>Záhadná otázka a hudobný bonus.</p></div><span>Začať →</span></button>
+          <button class="scenario-card" data-scenario="delivery"><div class="scenario-icon blue">📦</div><div><h3>Doručovacia služba</h3><p>Informácia o imaginárnej zásielke.</p></div><span>Začať →</span></button>
+          <button class="scenario-card" data-scenario="funny"><div class="scenario-icon cyan">😄</div><div><h3>Vtipný rozhovor</h3><p>Ľahký a bezpečný rozhovor.</p></div><span>Začať →</span></button>
+          <button class="scenario-card" data-scenario="space"><div class="scenario-icon violet">🚀</div><div><h3>Vesmírna správa</h3><p>Stretnutie s operátorom na orbite.</p></div><span>Začať →</span></button>
+          <button class="scenario-card custom-card" data-scenario="custom"><div class="scenario-icon pink">✦</div><div><h3>Vlastný scenár</h3><p>Zadajte vlastný úvodný text.</p></div><span>Vytvoriť →</span></button>
+        </div>
+      </section>
+
+      <section class="view" id="generatorView">
+        <div class="page-heading"><div><p class="eyebrow">BEZPEČNÉ DEMO ID</p><h1>Generátor identifikátorov</h1></div></div>
+        <article class="panel generator-panel"><div class="generator-orb"><span>DEMO</span></div><p>Vygenerovaný testovací identifikátor</p><div class="generated-id" id="generatedId">DEMO-SK-0000</div><div class="generator-actions"><button class="secondary-button" id="copyId">⧉ Kopírovať</button><button class="primary-button" id="generateId">↻ Generovať nové</button></div><div class="safety-note"><strong>Bezpečnostné upozornenie</strong><span>Toto nie je telefónne číslo ani skutočný účet. Nie je možné ho použiť na kontaktovanie reálneho človeka.</span></div></article>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="modal-heading"><div><p>Nastavenia</p><h2 id="settingsTitle">Predvoľby aplikácie</h2></div><button class="close-button" data-close-modal aria-label="Zavrieť">×</button></div><label class="toggle-row"><span><strong>Zvukové animácie</strong><small>Zobrazovať vlny počas hovoru</small></span><input type="checkbox" id="animationsSetting" checked><i></i></label><label class="toggle-row"><span><strong>Automatický prepis</strong><small>Pridávať odpovede do histórie</small></span><input type="checkbox" id="transcriptSetting" checked><i></i></label><button class="primary-button full-width" data-close-modal>Uložiť nastavenia</button></div></div>
+  <div class="modal-backdrop" id="customModal" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="customTitle"><div class="modal-heading"><div><p>Vlastný scenár</p><h2 id="customTitle">Úvodný text AI</h2></div><button class="close-button" data-close-modal aria-label="Zavrieť">×</button></div><textarea id="customPrompt" class="control textarea" maxlength="500" placeholder="Napíšte, čo má AI povedať na začiatku..."></textarea><button class="primary-button full-width" id="startCustom">Spustiť vlastný scenár</button></div></div>
+
+  <div class="call-overlay" id="callOverlay" hidden>
+    <div class="call-card"><button class="close-button call-close" id="minimizeCall" aria-label="Minimizovať hovor">−</button><div class="call-avatar"><div class="call-rings"></div><span>AI</span></div><p class="call-status" id="callStatus">Prichádzajúci simulovaný hovor</p><h2 id="callScenarioTitle">AI asistentský hovor</h2><div class="call-time" id="callTime">00:00</div><div class="wave-bars large" id="callWave" aria-hidden="true"></div><div class="call-transcript" id="callTranscript"><div class="transcript-empty">Konverzácia sa zobrazí tu.</div></div><div class="response-box"><input id="responseInput" type="text" maxlength="300" placeholder="Napíšte svoju odpoveď..." aria-label="Vaša odpoveď"><button id="speechInputButton" class="mic-button" aria-label="Diktovať odpoveď"><svg viewBox="0 0 24 24"><path d="M12 15a4 4 0 0 0 4-4V7a4 4 0 1 0-8 0v4a4 4 0 0 0 4 4Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button id="sendResponse" class="send-button" aria-label="Poslať odpoveď">➤</button></div><div class="call-actions"><button class="call-action" id="repeatButton" aria-label="Opakovať"><span>↻</span><small>Opakovať</small></button><button class="call-action end" id="endCall" aria-label="Ukončiť hovor"><span>⌒</span><small>Ukončiť</small></button></div></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
