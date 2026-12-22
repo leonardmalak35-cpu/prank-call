@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: ai-call-cloud-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    disk:
+      name: ai-call-cloud-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: ALLOWED_ORIGIN
+        sync: false
+      - key: ADMIN_API_TOKEN
+        generateValue: true
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_FROM_NUMBER
+        sync: false

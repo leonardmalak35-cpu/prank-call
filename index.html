@@ -21,6 +21,7 @@
         <button class="nav-item" data-view="voice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a4 4 0 0 0 4-4V7a4 4 0 1 0-8 0v4a4 4 0 0 0 4 4Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg><span>AI Voice</span></button>
         <button class="nav-item" data-view="scenarios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></svg><span>Scenáre</span></button>
         <button class="nav-item" data-view="generator"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h8v8H8zM8 12h8M12 8v8"/></svg><span>Generátor</span></button>
+        <button class="nav-item" data-view="realcalls"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-1-2 2c-3.6-1.5-6.5-4.4-8-8l2-2-1-5Z"/></svg><span>Reálne hovory</span></button>
       </nav>
       <div class="sidebar-status"><span class="status-dot"></span><div><strong>Systém online</strong><small>Simulácia pripravená</small></div></div>
     </aside>
@@ -71,6 +72,30 @@
       <section class="view" id="generatorView">
         <div class="page-heading"><div><p class="eyebrow">BEZPEČNÉ DEMO ID</p><h1>Generátor identifikátorov</h1></div></div>
         <article class="panel generator-panel"><div class="generator-orb"><span>DEMO</span></div><p>Vygenerovaný testovací identifikátor</p><div class="generated-id" id="generatedId">DEMO-SK-0000</div><div class="generator-actions"><button class="secondary-button" id="copyId">⧉ Kopírovať</button><button class="primary-button" id="generateId">↻ Generovať nové</button></div><div class="safety-note"><strong>Bezpečnostné upozornenie</strong><span>Toto nie je telefónne číslo ani skutočný účet. Nie je možné ho použiť na kontaktovanie reálneho človeka.</span></div></article>
+      </section>
+
+      <section class="view" id="realcallsView">
+        <div class="page-heading"><div><p class="eyebrow">OPRÁVNENÉ KONTAKTY</p><h1>Reálne hovory</h1></div><span class="live-pill" id="backendBadge"><i></i> Backend kontrola</span></div>
+        <div class="real-call-layout">
+          <article class="panel real-call-form">
+            <div class="panel-heading"><div><p>Nový hovor</p><h2>Overenie a súhlas</h2></div></div>
+            <label class="field-label" for="realBackendUrl">URL backendu</label>
+            <input id="realBackendUrl" class="control" type="url" placeholder="https://example-backend.onrender.com">
+            <label class="field-label" for="realAdminToken">Admin API token</label>
+            <input id="realAdminToken" class="control" type="password" autocomplete="off" placeholder="ADMIN_API_TOKEN">
+            <label class="field-label" for="realPhone">Telefónne číslo príjemcu</label>
+            <input id="realPhone" class="control" type="tel" inputmode="tel" placeholder="+421901123456">
+            <label class="field-label" for="realContactName">Meno príjemcu</label>
+            <input id="realContactName" class="control" type="text" maxlength="100" placeholder="Meno alebo pracovný alias">
+            <label class="field-label" for="realScenario">Scenár</label>
+            <select id="realScenario" class="control"><option value="radio">Rozhlasová súťaž</option><option value="delivery">Doručovacia služba</option><option value="funny">Vtipný rozhovor</option><option value="space">Vesmírna správa</option><option value="custom">Vlastný scenár</option></select>
+            <textarea id="realPrompt" class="control textarea" maxlength="1000" placeholder="Vlastný úvodný text alebo poznámka k scenáru"></textarea>
+            <label class="consent-row"><input id="realConsent" type="checkbox"><span><strong>Potvrdzujem, že mám výslovný súhlas príjemcu</strong><small>Príjemca musí byť informovaný, že hovorí s AI systémom.</small></span></label>
+            <button class="primary-button full-width" id="startRealCall">Spustiť overený hovor</button>
+            <p class="cost-note">Hovor môže stáť peniaze za telefonovanie aj AI. Pred spustením overte zostatok a ceny poskytovateľa.</p>
+          </article>
+          <article class="panel real-call-history"><div class="panel-heading"><div><p>História</p><h2>Reálne hovory</h2></div><button class="text-button" id="refreshRealCalls">Obnoviť</button></div><div class="real-history-list" id="realHistoryList"><div class="empty-state"><div class="empty-icon">☎</div><strong>Backend nie je pripojený</strong><span>Zadajte URL a API token.</span></div></div></article>
+        </div>
       </section>
     </main>
   </div>

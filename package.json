@@ -1,0 +1,20 @@
+{
+  "name": "ai-call-cloud",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Consent-gated Twilio AI telephony backend and static dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "twilio": "^5.10.6"
+  }
+}
